@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O'drey juice - Jus Frais et Naturels</title>
+  <meta name="description" content="Commandez nos délicieux jus naturels, frais et sans additifs. Pressés chaque jour avec les meilleurs fruits." />
+  <style>
+    :root {
+      --primary: #16a34a;
+      --secondary: #f59e0b;
+      --foreground: #111827;
+      --muted: #f3f4f6;
+      --muted-text: #6b7280;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--foreground);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 24px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--secondary);
+      padding: 10px 16px;
+    }
+
+    .hero {
+      padding: 72px 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 5vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -0.06em;
+    }
+
+    .hero p {
+      color: var(--muted-text);
+      font-size: 1.08rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-image {
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(17, 24, 39, 0.18);
+      overflow: hidden;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-muted {
+      background: var(--muted);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 48px;
+      letter-spacing: -0.05em;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .juice-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .juice-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.12);
+    }
+
+    .juice-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .juice-content {
+      padding: 20px;
+    }
+
+    .juice-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .juice-content p {
+      min-height: 54px;
+      color: var(--muted-text);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .juice-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .format {
+      background: var(--muted);
+      color: var(--muted-text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .price {
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .benefit-card {
+      text-align: center;
+      background: white;
+      border-radius: 20px;
+      padding: 28px 20px;
+      border: 1px solid var(--border);
+    }
+
+    .icon-circle {
+      width: 72px;
+      height: 72px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      margin-bottom: 18px;
+      font-size: 2rem;
+    }
+
+    .benefit-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .benefit-card p {
+      color: var(--muted-text);
+      font-size: 0.95rem;
+    }
+
+    .form-wrapper {
+      width: min(720px, 100%);
+      margin: 0 auto;
+    }
+
+    .form-intro {
+      text-align: center;
+      color: var(--muted-text);
+      margin: -32px auto 36px;
+      max-width: 560px;
+    }
+
+    .form {
+      display: grid;
+      gap: 22px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 50px rgba(17, 24, 39, 0.08);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font: inherit;
+      outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
+    }
+
+    .checkbox-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .checkbox-label input {
+      width: 18px;
+      height: 18px;
+    }
+
+    .message {
+      margin-top: 20px;
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+    }
+
+    .error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .contact-card a:hover {
+      color: var(--primary);
+    }
+
+    .footer {
+      background: var(--foreground);
+      color: white;
+      padding: 42px 0;
+      text-align: center;
+    }
+
+    .footer h2 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .footer p {
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    .footer .copyright {
+      color: #9ca3af;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .cards-grid,
+      .benefit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-grid,
+      .cards-grid,
+      .benefit-grid,
+      .form-row,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section,
+      .hero {
+        padding: 56px 0;
+      }
+
+      .form {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="#hero" class="logo">O'drey juice</a>
+      <nav class="nav">
+        <a href="#hero">Accueil</a>
+        <a href="#nos-jus">Nos jus</a>
+        <a href="#pourquoi">Pourquoi nous ?</a>
+        <a href="#commande">Commander</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#commande" class="btn">Commander</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Jus naturels, frais et prêts à être commandés</h1>
+          <p>
+            Découvrez nos délicieux jus 100% naturels, pressés le jour même avec les meilleurs fruits frais.
+            Aucun additif, aucun conservateur. La nature, concentrée dans un verre.
+          </p>
+          <a href="#commande" class="btn">Passer commande</a>
+        </div>
+        <div class="hero-image">
+          <img src="https://cdn.b12.io/client_media/AsT5xBd1/b84d45b5-55bd-11f1-9468-0242ac110002-13gVUIWxtpFj0X-6ANTio.jpg" alt="Jus naturels frais" />
+        </div>
+      </div>
+    </section>
+
+    <section id="nos-jus">
+      <div class="container">
+        <h2 class="section-title">Nos jus naturels</h2>
+        <div class="cards-grid">
+          <article class="juice-card">
+            <img src="https://cdn.b12.io/client_media/AsT5xBd1/b817517c-55bd-11f1-a5aa-0242ac110002-tWDcUMcoK_F-L-aFNe7go.jpg" alt="Jus Vert Détox" />
+            <div class="juice-content">
+              <h3>Jus Vert Détox</h3>
+              <p>Épinards, concombre, citron et gingembre frais</p>
+              <div class="juice-meta"><span class="format">500ml</span><span class="price">6,50€</span></div>
+              <a href="#commande" class="btn btn-secondary">Ajouter</a>
+            </div>
+          </article>
+
+          <article class="juice-card">
+            <img src="https://cdn.b12.io/client_media/AsT5xBd1/b8b2f37f-55bd-11f1-84a5-0242ac110002-pbzcSHBLVhhmvA8_QQNiQ.jpg" alt="Jus Agrumes" />
+            <div class="juice-content">
+              <h3>Jus Agrumes</h3>
+              <p>Orange, citron et pamplemousse frais pressés</p>
+              <div class="juice-meta"><span class="format">500ml</span><span class="price">5,50€</span></div>
+              <a href="#commande" class="btn btn-secondary">Ajouter</a>
+            </div>
+          </article>
+
+          <article class="juice-card">
+            <img src="https://cdn.b12.io/client_media/AsT5xBd1/b8296f88-55bd-11f1-98ef-0242ac110002-gtveo80cMGJDoi1sui-Lk.jpg" alt="Jus Fraise Miel" />
+            <div class="juice-content">
+              <h3>Jus Fraise Miel</h3>
+              <p>Fraises fraîches, miel d'acacia et menthe</p>
+              <div class="juice-meta"><span class="format">500ml</span><span class="price">7,00€</span></div>
+              <a href="#commande" class="btn btn-secondary">Ajouter</a>
+            </div>
+          </article>
+
+          <article class="juice-card">
+            <img src="https://cdn.b12.io/client_media/AsT5xBd1/b825321f-55bd-11f1-a712-0242ac110002-Ok7Mj8GN5wmwUTVKQPfpv.jpg" alt="Jus Tropical" />
+            <div class="juice-content">
+              <h3>Jus Tropical</h3>
+              <p>Ananas, mangue et jus de noix de coco frais</p>
+              <div class="juice-meta"><span class="format">500ml</span><span class="price">7,50€</span></div>
+              <a href="#commande" class="btn btn-secondary">Ajouter</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pourquoi" class="section-muted">
+      <div class="container">
+        <h2 class="section-title">Pourquoi nos jus ?</h2>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <div class="icon-circle">🌿</div>
+            <h3>Ingrédients 100% Naturels</h3>
+            <p>Aucun additif, colorant ou conservateur. Jus purs et simples.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="icon-circle">⚡</div>
+            <h3>Fraîcheur Garantie</h3>
+            <p>Pressés le jour même. Livraison rapide à domicile.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="icon-circle">❤️</div>
+            <h3>Nutrition Complète</h3>
+            <p>Riches en vitamines et minéraux pour votre santé.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="icon-circle">⏰</div>
+            <h3>Préparation Artisanale</h3>
+            <p>Fait à la main avec soin chaque matin.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commande">
+      <div class="container form-wrapper">
+        <h2 class="section-title">Passer commande</h2>
+        <p class="form-intro">Commandez vos jus naturels préférés et recevez-les rapidement à domicile.</p>
+
+        <form id="order-form" class="form">
+          <div class="form-row">
+            <div>
+              <label for="nom">Nom *</label>
+              <input type="text" id="nom" name="nom" required />
+            </div>
+            <div>
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="telephone">Téléphone *</label>
+            <input type="tel" id="telephone" name="telephone" required />
+          </div>
+
+          <div>
+            <label>Jus à commander *</label>
+            <div class="checkbox-list">
+              <label class="checkbox-label"><input type="checkbox" name="jus" value="Jus Vert Détox" /> Jus Vert Détox - 6,50€</label>
+              <label class="checkbox-label"><input type="checkbox" name="jus" value="Jus Agrumes" /> Jus Agrumes - 5,50€</label>
+              <label class="checkbox-label"><input type="checkbox" name="jus" value="Jus Fraise Miel" /> Jus Fraise Miel - 7,00€</label>
+              <label class="checkbox-label"><input type="checkbox" name="jus" value="Jus Tropical" /> Jus Tropical - 7,50€</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="quantite">Quantité totale en bouteilles *</label>
+              <input type="number" id="quantite" name="quantite" min="1" value="1" required />
+            </div>
+            <div>
+              <label for="date-livraison">Date de livraison souhaitée *</label>
+              <input type="date" id="date-livraison" name="date_livraison" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="message">Message spécial</label>
+            <textarea id="message" name="message" rows="4" placeholder="Des demandes spéciales ? Allergies ? Préférences d'emballage ?"></textarea>
+          </div>
+
+          <button type="submit" class="btn">Envoyer ma commande</button>
+        </form>
+
+        <div id="form-success" class="message success">
+          <strong>✓ Merci pour votre commande !</strong>
+          <p>Nous avons bien reçu votre demande. Nous vous contacterons dans les 24 heures pour confirmer votre commande et les détails de livraison.</p>
+        </div>
+
+        <div id="form-error" class="message error">
+          <strong>✗ Erreur lors de l'envoi</strong>
+          <p>Veuillez sélectionner au moins un jus avant d’envoyer votre commande.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-muted">
+      <div class="container">
+        <h2 class="section-title">Nous contacter</h2>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>📍 Adresse</h3>
+            <p>O'drey juice<br />75001 Paris, France</p>
+          </article>
+          <article class="contact-card">
+            <h3>📞 Téléphone</h3>
+            <p><a href="tel:+33123456789">+33 (0) 1 23 45 67 89</a></p>
+          </article>
+          <article class="contact-card">
+            <h3>📧 Email</h3>
+            <p><a href="mailto:hello@odreyjuice.com">hello@odreyjuice.com</a></p>
+          </article>
+          <article class="contact-card">
+            <h3>⏰ Horaires</h3>
+            <p>Lun-Sam: 8h00 - 20h00<br />Dimanche: 10h00 - 18h00</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <h2>O'drey juice</h2>
+      <p>Jus naturels, frais et artisanaux.</p>
+      <p class="copyright">© 2026 O'drey juice. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("order-form");
+    const successMessage = document.getElementById("form-success");
+    const errorMessage = document.getElementById("form-error");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const selectedJuices = document.querySelectorAll('input[name="jus"]:checked');
+
+      if (selectedJuices.length === 0) {
+        successMessage.classList.remove("show");
+        errorMessage.classList.add("show");
+        return;
+      }
+
+      errorMessage.classList.remove("show");
+      successMessage.classList.add("show");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
